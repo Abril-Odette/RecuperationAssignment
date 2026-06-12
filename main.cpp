@@ -6,28 +6,61 @@
 
 class DckingException : public std::runtime_error {};
 
-class FuelTank {};
+class FuelTank {
+    private:
+        float level;
+};
 
-class Telemetry {};
+class Telemetry {
+    private:
+        std::string lastLog;
+};
 
-class Maneuver {};
+class Maneuver {
+    private:
+        std::string type;
+        float thrust;
+};
 
-class Module {};
+class Module {
+    protected:
+        std::string name;
+        int powerDraw;
+};
 
 class Engine : public Module {};
 
 class Shield final : public Module {};
 
-class Entity {};
+class Entity {
+    private:
+        std::string id;
+};
 
 class Fleet;
 
-class Spacecraft : public Entity {};
+class Spacecraft : public Entity {
+    private:
+        FuelTank fuelTank;
+        Telemetry telemetry;
+        Fleet* fleet;
+        Module* mountedModule;
+};
 
-class Fleet {};
+class Fleet {
+    private:
+        std::vector<std::unique_ptr<Spacecraft>> ships;
+};
 
-class CargoHold {};
+class CargoHold {
+    private:
+        int* cargoIds;
+        size_t size;
+};
 
-class ModernCargoHold {};
+class ModernCargoHold {
+    private:
+        std::vector<int> cargoIds;
+};
 
 int main(){}
